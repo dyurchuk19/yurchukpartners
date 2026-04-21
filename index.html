@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yurchuk & Partners — Legal Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111111;
+    --card: #161616;
+    --red: #c0191e;
+    --red-dark: #8b1115;
+    --white: #f5f0eb;
+    --grey: #888;
+    --light-grey: #cccccc;
+    --border: rgba(192,25,30,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px 60px;
+    background: rgba(10,10,10,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    letter-spacing: 0.08em; color: var(--white);
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--light-grey);
+    text-decoration: none; transition: color 0.2s; font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--white);
+    background: var(--red); padding: 10px 22px;
+    text-decoration: none; font-weight: 600; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 140px 60px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset:0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 50%, #0a0a0a 100%);
+  }
+  .hero-grid {
+    position: absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(192,25,30,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(192,25,30,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-accent {
+    position:absolute; top:0; right:0;
+    width: 45vw; height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(192,25,30,0.07) 50%, transparent 100%);
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-line {
+    position:absolute; left:58px; top:0; bottom:0; width:3px;
+    background: linear-gradient(to bottom, transparent, var(--red), transparent);
+  }
+  .hero-content { position:relative; z-index:2; max-width:760px; }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--red); font-weight: 600; margin-bottom: 24px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background: var(--red); }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05; margin-bottom: 28px; color: var(--white);
+  }
+  h1 em { font-style: italic; color: var(--red); }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; color: var(--light-grey);
+    font-weight: 300; line-height: 1.7;
+    max-width: 520px; margin-bottom: 48px;
+  }
+  .hero-btns { display:flex; gap:20px; flex-wrap:wrap; }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 16px 38px; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    transition: background 0.2s, transform 0.2s; display:inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(245,240,235,0.3); color: var(--white);
+    padding: 16px 38px; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color 0.2s, color 0.2s; display:inline-block;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 60px;
+    display:flex; gap:50px; z-index:2;
+  }
+  .stat { text-align:center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700; color: var(--red); line-height:1;
+  }
+  .stat-label {
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    text-transform:uppercase; color: var(--grey); margin-top: 6px; font-weight: 500;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 100px 60px; }
+  .section-tag {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform:uppercase;
+    color: var(--red); font-weight:600; margin-bottom:16px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .section-tag::before { content:''; display:block; width:30px; height:1px; background:var(--red); }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700;
+    line-height: 1.15; margin-bottom: 20px;
+  }
+  .section-divider { width:60px; height:3px; background: var(--red); margin-bottom: 50px; }
+
+  /* PRACTICE AREAS */
+  #practice { background: var(--deep); }
+  .practice-intro {
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:40px; margin-bottom:60px; flex-wrap:wrap;
+  }
+  .practice-intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; line-height:1.8; color: var(--light-grey); max-width:480px;
+  }
+  .practice-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .practice-card {
+    background: var(--card); padding: 44px 38px;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .practice-card:hover { border-color: var(--red); background: #1c1010; }
+  .practice-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+    background: linear-gradient(135deg, rgba(192,25,30,0.04), transparent);
+    opacity:0; transition: opacity 0.3s;
+  }
+  .practice-card:hover::before { opacity:1; }
+  .practice-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: rgba(192,25,30,0.12); line-height:1; margin-bottom:20px;
+    transition: color 0.3s;
+  }
+  .practice-card:hover .practice-num { color: rgba(192,25,30,0.25); }
+  .practice-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; margin-bottom:14px; color: var(--white);
+  }
+  .practice-card p { font-family:'Cormorant Garamond',serif; font-size:1rem; line-height:1.8; color: var(--grey); }
+  .practice-arrow {
+    margin-top:24px; font-size:0.65rem; letter-spacing:0.2em;
+    text-transform:uppercase; color: var(--red); font-weight:600;
+    display:flex; align-items:center; gap:8px;
+    opacity:0; transform: translateX(-10px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .practice-card:hover .practice-arrow { opacity:1; transform:translateX(0); }
+
+  /* WHY US */
+  #why { background: var(--black); display:grid; grid-template-columns: 1fr 1fr; gap:80px; align-items:center; }
+  .why-visual { position:relative; height:500px; }
+  .why-box-main {
+    position:absolute; top:0; left:0; right:60px; bottom:60px;
+    background: var(--card); border: 1px solid var(--border);
+  }
+  .why-box-accent {
+    position:absolute; bottom:0; right:0; width:200px; height:200px;
+    background: var(--red); display:flex; align-items:center;
+    justify-content:center; flex-direction:column; gap:6px;
+  }
+  .why-box-accent .flags { font-size:2rem; line-height:1; margin-bottom:4px; }
+  .why-box-accent .small { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.8); font-weight:600; }
+  .why-inner-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; padding:40px; }
+  .why-inner-text .quote { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; font-style:italic; color:var(--white); line-height:1.5; }
+  .why-inner-text .attr { margin-top:16px; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--red); font-weight:600; }
+  .why-list { list-style:none; display:flex; flex-direction:column; gap:28px; margin-top:40px; }
+  .why-item { display:flex; gap:20px; align-items:flex-start; }
+  .why-icon {
+    width:42px; height:42px; flex-shrink:0;
+    background: rgba(192,25,30,0.1); border: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+  .why-item h4 { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; margin-bottom:6px; }
+  .why-item p { font-family:'Cormorant Garamond',serif; font-size:0.95rem; color:var(--grey); line-height:1.7; }
+
+  /* TEAM */
+  #team { background: var(--deep); }
+  .team-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:2px; margin-top:60px; max-width:800px; }
+  .team-card {
+    background:var(--card); padding:40px 32px;
+    border-bottom: 3px solid transparent; transition: border-color 0.3s;
+  }
+  .team-card:hover { border-color: var(--red); }
+  .team-avatar {
+    width:70px; height:70px; border-radius:50%;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:white; margin-bottom:22px;
+  }
+  .team-card h3 { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; margin-bottom:6px; }
+  .team-card .role { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--red); font-weight:600; margin-bottom:16px; }
+  .team-card p { font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--grey); line-height:1.7; }
+
+  /* CONTACT */
+  #contact { background: var(--black); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .contact-info p { color:var(--grey); line-height:1.8; font-family:'Cormorant Garamond',serif; font-size:1.05rem; margin-bottom:40px; }
+  .contact-details { display:flex; flex-direction:column; gap:24px; }
+  .contact-item { display:flex; gap:16px; align-items:flex-start; }
+  .contact-icon {
+    width:38px; height:38px; flex-shrink:0;
+    border: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:0.9rem;
+  }
+  .contact-item h4 { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--red); font-weight:600; margin-bottom:4px; }
+  .contact-item p { font-size:0.88rem; color:var(--light-grey); }
+  .contact-form { display:flex; flex-direction:column; gap:16px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group { display:flex; flex-direction:column; gap:8px; }
+  .form-group label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey); font-weight:600; }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--white); padding: 14px 16px;
+    font-family:'Montserrat',sans-serif; font-size:0.82rem;
+    outline:none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--red); }
+  .form-group textarea { resize:vertical; min-height:120px; }
+  .form-group select option { background: var(--card); }
+  .form-submit {
+    background: var(--red); color: white; border:none; padding:16px 38px;
+    font-family:'Montserrat',sans-serif; font-size:0.7rem;
+    letter-spacing:0.2em; text-transform:uppercase; font-weight:600;
+    cursor:pointer; transition: background 0.2s; align-self:flex-start;
+  }
+  .form-submit:hover { background: var(--red-dark); }
+
+  /* FOOTER */
+  footer { background: var(--deep); padding: 50px 60px 30px; border-top: 1px solid var(--border); }
+  .footer-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; flex-wrap:wrap; gap:20px; }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; }
+  .footer-logo span { color:var(--red); }
+  .footer-nav { display:flex; gap:30px; list-style:none; flex-wrap:wrap; }
+  .footer-nav a { font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--grey); text-decoration:none; transition:color 0.2s; font-weight:500; }
+  .footer-nav a:hover { color:var(--red); }
+  .footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:24px; border-top:1px solid rgba(255,255,255,0.06); flex-wrap:wrap; gap:10px; }
+  .footer-bottom p { font-size:0.65rem; color:var(--grey); letter-spacing:0.05em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .hero-content > * { animation: fadeUp 0.7s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay:0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay:0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay:0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay:0.55s; }
+  .hero-stats { animation: fadeUp 0.7s 0.7s ease both; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Yurchuk <span>&</span> Partners</div>
+  <ul class="nav-links">
+    <li><a href="#practice">Practice Areas</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Consultation</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Yurchuk &amp; Partners — Legal Excellence</div>
+    <h1>Your Rights.<br/><em>Our Mission.</em></h1>
+    <p class="hero-sub">Dedicated legal counsel across family law, general practice, and immigration visa consultations. We fight for what matters most — your future.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book a Consultation</a>
+      <a href="#practice" class="btn-outline">Our Practice Areas</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Cases Won</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="practice-intro">
+    <div>
+      <div class="section-tag">Practice Areas</div>
+      <h2>What We<br/>Specialise In</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p>From protecting families to navigating immigration systems, our firm brings clarity and confidence to complex legal challenges.</p>
+  </div>
+  <div class="practice-grid">
+    <div class="practice-card">
+      <div class="practice-num">01</div>
+      <h3>Family Law</h3>
+      <p>Divorce proceedings, child custody, financial settlements, and domestic matters handled with discretion, care, and decisive advocacy.</p>
+      <div class="practice-arrow">Learn More →</div>
+    </div>
+    <div class="practice-card">
+      <div class="practice-num">02</div>
+      <h3>General Practice</h3>
+      <p>Comprehensive legal support across civil matters, contracts, disputes, and everyday legal needs for individuals and businesses alike.</p>
+      <div class="practice-arrow">Learn More →</div>
+    </div>
+    <div class="practice-card">
+      <div class="practice-num">03</div>
+      <h3>Visa Consultations</h3>
+      <p>Expert guidance on UK visa applications, immigration appeals, work permits, spouse visas, and residency pathways — clear advice at every step.</p>
+      <div class="practice-arrow">Learn More →</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="why-visual">
+    <div class="why-box-main">
+      <div class="why-inner-text">
+        <div class="quote">"The strength of your legal representation should never be in question."</div>
+        <div class="attr">— Yurchuk &amp; Partners</div>
+      </div>
+    </div>
+    <div class="why-box-accent">
+      <div class="flags">🇬🇧 🇺🇦</div>
+      <div class="small">English &amp; Ukrainian</div>
+    </div>
+  </div>
+  <div>
+    <div class="section-tag">Why Choose Us</div>
+    <h2>Legal Strength<br/>When It Counts</h2>
+    <div class="section-divider"></div>
+    <ul class="why-list">
+      <li class="why-item">
+        <div class="why-icon">⚖️</div>
+        <div><h4>Proven Track Record</h4><p>Decades of combined experience delivering results in family courts, civil proceedings, and immigration tribunals across the UK.</p></div>
+      </li>
+      <li class="why-item">
+        <div class="why-icon">🛡️</div>
+        <div><h4>Unwavering Advocacy</h4><p>We don't just advise — we fight for you. Every case receives the full force of our team's expertise and dedication.</p></div>
+      </li>
+      <li class="why-item">
+        <div class="why-icon">🌍</div>
+        <div><h4>Multilingual Consultations</h4><p>We offer consultations in both <strong style="color:var(--white)">English and Ukrainian</strong>, ensuring clients from the UK and Ukrainian communities feel fully understood and supported.</p></div>
+      </li>
+      <li class="why-item">
+        <div class="why-icon">💬</div>
+        <div><h4>Transparent Fees</h4><p>No hidden costs, no surprises. We provide clear fee structures from your first consultation, so you can focus on your case.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="team">
+  <div class="section-tag">Our Team</div>
+  <h2>The People Behind<br/>Your Case</h2>
+  <div class="section-divider"></div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">DY</div>
+      <h3>Danylo Yurchuk</h3>
+      <div class="role">Associate</div>
+      <p>A dedicated legal professional with a focus on family law, civil matters, and visa consultations. Fluent in English and Ukrainian, Danylo brings both precision and personal care to every case.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">YP</div>
+      <h3>Yurchuk &amp; Partners</h3>
+      <div class="role">Legal Partners — Kyiv, Ukraine 🇺🇦</div>
+      <p>Our Kyiv-based partners provide expert legal support for Ukrainian clients and cross-border matters, combining local expertise with international reach.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-tag">Contact Us</div>
+    <h2>Begin Your<br/>Legal Journey</h2>
+    <div class="section-divider"></div>
+    <p>Schedule a free initial consultation with our team. We'll listen to your situation and advise on the best path forward — with no obligation.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><h4>Office</h4><p>Southampton, Hampshire, United Kingdom</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><h4>Phone</h4><p>+44 (0)23 0000 0000</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div><h4>Email</h4><p>enquiries@yurchukpartners.co.uk</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div><h4>Hours</h4><p>Mon–Fri: 9:00am – 6:00pm<br/>Weekend by appointment</p></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"/></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+44 ..."/></div>
+      <div class="form-group">
+        <label>Area of Enquiry</label>
+        <select>
+          <option value="">Select a practice area...</option>
+          <option>Family Law</option>
+          <option>General Practice</option>
+          <option>Visa Consultation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Your Message</label><textarea placeholder="Briefly describe your legal matter..."></textarea></div>
+      <button class="form-submit">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">Yurchuk <span>&</span> Partners</div>
+    <ul class="footer-nav">
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Yurchuk &amp; Partners. All rights reserved. Authorised and regulated by the Solicitors Regulation Authority.</p>
+    <p>Privacy Policy · Terms of Use</p>
+  </div>
+</footer>
+
+</body>
+</html>
